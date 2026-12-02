@@ -78,7 +78,7 @@ function RecipeForm({
   }, []);
 
   return (
-    <div
+    <form
       id="FormContainer-book"
       // onSubmit={}
       className="flex h-full w-full flex-col overflow-y-auto"
@@ -141,7 +141,7 @@ function RecipeForm({
           onOpenDropdown={onOpenBookDropdown}
         />
       </div>
-    </div>
+    </form>
   );
 }
 
