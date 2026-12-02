@@ -89,7 +89,7 @@ function IngredientsArea({ onIngredientInput }: IngredientsAreaProps) {
           numOfIngredients={ingredients.length}
           ingredients={ingredients}
           ingredientKeys={ingredientKeys}
-          ingredientAction={ingredientActions}
+          onIngredientAction={ingredientActions}
         />
       </div>
     </Field>

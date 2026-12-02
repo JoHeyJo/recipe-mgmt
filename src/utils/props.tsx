@@ -74,7 +74,7 @@ export type ComponentsOptionsRequestsProps = {
   numOfIngredients: number;
   ingredients: Ingredients;
   ingredientKeys: number[];
-  ingredientAction: HandleIngredient;
+  onIngredientAction: HandleIngredient;
 };
 
 export type IngredientManagerProps = {

@@ -59,7 +59,7 @@ function TopNav({ logout }: TopNavProps) {
             id="TopNav-toggle-mobile-view"
             className="bg-transparent sm:hidden"
           >
-            <ToggleMobile />
+            {userId && <ToggleMobile />}
           </button>
 
           <div id="TopNav-Icon-Dropdown" className="flex ml-auto pr-12">

@@ -25,7 +25,7 @@ function RecipeForm({
   recipeInput,
   onUpdateRecipeInput,
   onOpenBookDropdown,
-  recipeAction,
+  onRecipeAction,
 }) {
   const [isDisabled, setIsDisabled] = useState(true);
   const [instructions, setInstructions] = useState<Instructions>([]);
@@ -78,7 +78,7 @@ function RecipeForm({
   }, []);
 
   return (
-    <form
+    <div
       id="FormContainer-book"
       // onSubmit={}
       className="flex h-full w-full flex-col overflow-y-auto"
@@ -136,12 +136,12 @@ function RecipeForm({
       {/* ── Row 3: just the button, sized to its content */}
       <div className="shrink-0">
         <RecipeFormControls
-          recipeAction={recipeAction}
+          recipeAction={onRecipeAction}
           isDisabled={isDisabled}
           onOpenDropdown={onOpenBookDropdown}
         />
       </div>
-    </form>
+    </div>
   );
 }
 

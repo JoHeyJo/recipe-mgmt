@@ -79,6 +79,7 @@ function IngredientInputGroup({
    * "+" or "-" button to add or remove additional ingredient inputs
    */
   function renderHandleIngredientUI() {
+    
     if (length === 0) return <FaPlusButton onAction={onIngredientAction.add} />;
     return (item.id || amount.id || unit.id) && length === index ? (
       <FaPlusButton onAction={onIngredientAction.add} />
@@ -117,7 +118,7 @@ function IngredientInputGroup({
           options={ingredientOptions.amounts}
           handleOption={optionAction}
           handleComponent={handleComponent}
-          placeholder={"amount (e.g. 2)"}
+          placeholder={"amount: 1"}
         />
         <IngredientManager
           length={length}
@@ -137,76 +138,10 @@ function IngredientInputGroup({
           options={ingredientOptions.items}
           handleOption={optionAction}
           handleComponent={handleComponent}
-          placeholder={"item (gin)"}
+          placeholder={"item: gin"}
         />
         {renderHandleIngredientUI()}
       </div>
-      {/* <div className="IngredientInputGroup-Ingredient-section flex rounded-md">
-        <IngredientManager
-          length={length}
-          value={ingredient.amount}
-          attribute={"value"}
-          entity={"amount"}
-          options={ingredientOptions.amounts}
-          handleOption={optionAction}
-          handleComponent={handleComponent}
-          placeholder={"amount (e.g. 2)"}
-        />
-        <IngredientManager
-          length={length}
-          value={ingredient.unit}
-          attribute={"type"}
-          entity={"unit"}
-          options={ingredientOptions.units}
-          handleOption={optionAction}
-          handleComponent={handleComponent}
-          placeholder={"unit: oz"}
-        />
-        <IngredientManager
-          length={length}
-          value={ingredient.item}
-          attribute={"name"}
-          entity={"item"}
-          options={ingredientOptions.items}
-          handleOption={optionAction}
-          handleComponent={handleComponent}
-          placeholder={"item (gin)"}
-        />
-        {renderHandleIngredientUI()}
-      </div>
-      <div className="IngredientInputGroup-Ingredient-section flex rounded-md">
-        <IngredientManager
-          length={length}
-          value={ingredient.amount}
-          attribute={"value"}
-          entity={"amount"}
-          options={ingredientOptions.amounts}
-          handleOption={optionAction}
-          handleComponent={handleComponent}
-          placeholder={"amount (e.g. 2)"}
-        />
-        <IngredientManager
-          length={length}
-          value={ingredient.unit}
-          attribute={"type"}
-          entity={"unit"}
-          options={ingredientOptions.units}
-          handleOption={optionAction}
-          handleComponent={handleComponent}
-          placeholder={"unit: oz"}
-        />
-        <IngredientManager
-          length={length}
-          value={ingredient.item}
-          attribute={"name"}
-          entity={"item"}
-          options={ingredientOptions.items}
-          handleOption={optionAction}
-          handleComponent={handleComponent}
-          placeholder={"item (gin)"}
-        />
-        {renderHandleIngredientUI()}
-      </div> */}
     </div>
   );
 }

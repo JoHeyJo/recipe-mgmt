@@ -245,7 +245,7 @@ function RecipeRequests({
                 recipeInput={recipeInput}
                 onUpdateRecipeInput={updateRecipeInput}
                 onOpenBookDropdown={openBookDropdown}
-                recipeAction={recipeAction}
+                onRecipeAction={recipeAction}
               />
             )}
             {render.createBook && (

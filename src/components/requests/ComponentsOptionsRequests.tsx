@@ -17,7 +17,7 @@ function ComponentsOptionsRequests({
   numOfIngredients,
   ingredients,
   ingredientKeys,
-  ingredientAction,
+  onIngredientAction,
 }: ComponentsOptionsRequestsProps) {
   const { setIngredientOptions, ingredientOptions } = useContext(DataContext);
   const ingredientSectionRef = useRef<HTMLDivElement>();
@@ -108,7 +108,7 @@ function ComponentsOptionsRequests({
           <IngredientInputGroup
             index={i}
             ingredient={ingredient}
-            onIngredientAction={ingredientAction}
+            onIngredientAction={onIngredientAction}
             optionAction={optionAction}
             length={ingredients.length - 1}
           />
