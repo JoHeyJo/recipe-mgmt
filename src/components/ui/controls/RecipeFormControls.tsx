@@ -18,7 +18,7 @@ function RecipeFormControls({
   const formControls = {
     create: (
       <button
-        type="button"
+        type="submit"
         onClick={recipeAction.submit}
         className="inline-flex w-full justify-center rounded-md bg-button-submit px-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
       >
@@ -28,7 +28,7 @@ function RecipeFormControls({
     editDelete: (
       <>
         <button
-          type="button"
+          type="submit"
           onClick={recipeAction.edit}
           disabled={isDisabled}
           className={`${isDisabled ? "bg-button-disabled hover:opacity-100" : "bg-button-submit"} inline-flex w-full justify-center rounded-md px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default`}
@@ -36,7 +36,7 @@ function RecipeFormControls({
           Update
         </button>
         <button
-          type="button"
+          type="submit"
           onClick={recipeAction.delete}
           className="inline-flex w-full justify-center rounded-md bg-gray-600 px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
         >
@@ -47,7 +47,7 @@ function RecipeFormControls({
     copyRemove: (
       <>
         <button
-          type="button"
+          type="submit"
           onClick={onOpenDropdown}
           // disabled={isDisabled}
           className={`bg-button-submit inline-flex w-full justify-center rounded-md px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default`}
@@ -55,7 +55,7 @@ function RecipeFormControls({
           Copy
         </button>
         <button
-          type="button"
+          type="submit"
           onClick={recipeAction.remove}
           className="inline-flex w-full justify-center rounded-md bg-gray-600 px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
         >

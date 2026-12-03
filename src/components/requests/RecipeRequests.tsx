@@ -196,7 +196,7 @@ function RecipeRequests({
     }
   }
 
-  function submitAction(e: React.FormEvent) {
+  function submitActions(e: React.FormEvent) {
     e.preventDefault();
     switch (action) {
       case "submit":
@@ -211,10 +211,10 @@ function RecipeRequests({
   }
 
   const recipeAction = {
-    submit: submitRecipe,
-    remove: removeSharedRecipe,
-    delete: deleteRecipe,
-    edit: editRecipe,
+    submit: setAction("create"),
+    remove: setAction("remove"),
+    delete: setAction("delete"),
+    edit: setAction("edit"),
   };
 
   /** syncs all closing actions */
@@ -255,6 +255,7 @@ function RecipeRequests({
             )}
             {render.recipeForm && (
               <RecipeForm
+                onSubmitActions={submitActions}
                 error={error}
                 recipeInput={recipeInput}
                 onUpdateRecipeInput={updateRecipeInput}
