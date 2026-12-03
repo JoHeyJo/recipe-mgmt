@@ -97,7 +97,7 @@ function RecipeForm({
             <DataContext.Provider value={formData}>
               <div
                 id="FormContainer-top-row"
-                className="flex sm:flex-1 flex-col basis-5/6 sm:basis-2/5 min-h-0 gap-3 sm:flex-row" 
+                className="flex sm:flex-1 flex-col basis-5/6 sm:basis-2/5 min-h-0 gap-3 sm:flex-row"
               >
                 {/* Left column */}
                 <div

@@ -47,6 +47,7 @@ function RecipeRequests({
   const [error, setError] = useState<string | null>();
   const [isBookSelectOpen, setIsBookSelectOpen] = useState(false);
   const [render, setRender] = useState<any>({ recipeForm: true });
+  const [action, setAction] = useState<string>("submit");
 
   const dialogPanelRef = useRef(null);
   /** replaces dialog with dropdown */
@@ -184,8 +185,7 @@ function RecipeRequests({
   }
 
   /** handle recipe submit */
-  async function submitRecipe(e) {
-    e.preventDefault();
+  async function submitRecipe() {
     try {
       const res = await addRecipe();
       if (res) closeDialog();
@@ -193,6 +193,20 @@ function RecipeRequests({
       const message = errorHandling("RecipeRequests - submitRecipe", error);
       setError(message);
       setTimeout(() => setError(null), 5000);
+    }
+  }
+
+  function submitAction(e: React.FormEvent) {
+    e.preventDefault();
+    switch (action) {
+      case "submit":
+        return submitRecipe;
+      case "remove":
+        return removeSharedRecipe;
+      case "delete":
+        return deleteRecipe;
+      case "edit":
+        editRecipe;
     }
   }
 

@@ -18,7 +18,7 @@ function RecipeFormControls({
   const formControls = {
     create: (
       <button
-        type="submit"
+        type="button"
         onClick={recipeAction.submit}
         className="inline-flex w-full justify-center rounded-md bg-button-submit px-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
       >
