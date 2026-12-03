@@ -3,14 +3,13 @@ import { UserContext } from "../../../context/UserContext";
 import { RecipeContext } from "../../../context/RecipeContext";
 import { RecipeFormControlsProps } from "../../../utils/props";
 
-
 /** Dynamically renders controls for selected recipe form based on privileges
  * RecipeForm -> RecipeFormControls
  */
 function RecipeFormControls({
   recipeAction,
   isDisabled,
-  onOpenDropdown
+  onOpenDropdown,
 }: RecipeFormControlsProps) {
   const { PRIVILEGES } = useContext(UserContext);
   const { requestAction } = useContext(RecipeContext);
@@ -65,16 +64,17 @@ function RecipeFormControls({
     ),
   };
 
+  /**Depending on privileges dynamic controls are rendered. RecipeAction will set action state in parent 
+   * which dictates which request is sent by RecipeRequests - then return which control is rendered
+   */
   function renderRecipeFormControls() {
-    if (
-      requestAction.create &&
-      (PRIVILEGES.full || PRIVILEGES.collaborator)
-    )
-      return formControls.create;
+    if (requestAction.create && (PRIVILEGES.full || PRIVILEGES.collaborator))
+      return recipeAction.submit && formControls.create;
+
     if (PRIVILEGES.full || PRIVILEGES.collaborator)
       return formControls.editDelete;
-    if (PRIVILEGES.full || PRIVILEGES.collaborator)
-      return formControls.editDelete;
+
+
     if (PRIVILEGES.sharedInbox) return formControls.copyRemove;
   }
 
