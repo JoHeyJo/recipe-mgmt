@@ -2,10 +2,14 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMinus } from "@fortawesome/free-solid-svg-icons";
 import { FaMinusButtonProp } from "../../../utils/props";
 
+
 function FaMinusButton({ onAction }: FaMinusButtonProp) {
+
   const handleClick = () => {
     onAction();
+    console.log("click")
   };
+
   return (
     <button
       onClick={handleClick}

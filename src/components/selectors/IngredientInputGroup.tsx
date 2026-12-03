@@ -79,6 +79,7 @@ function IngredientInputGroup({
    * "+" or "-" button to add or remove additional ingredient inputs
    */
   function renderHandleIngredientUI() {
+    
     if (length === 0) return <FaPlusButton onAction={onIngredientAction.add} />;
     return (item.id || amount.id || unit.id) && length === index ? (
       <FaPlusButton onAction={onIngredientAction.add} />
@@ -105,7 +106,10 @@ function IngredientInputGroup({
   return (
     <div>
       <div>{error && <Alert alert={error} degree={"yellow"} />}</div>
-      <div className="IngredientInputGroup-Ingredient-section flex rounded-md">
+      <div
+        id="IngredientInputGroup-Ingredient-section"
+        className="flex rounded-md"
+      >
         <IngredientManager
           length={length}
           value={ingredient.amount}
@@ -114,7 +118,7 @@ function IngredientInputGroup({
           options={ingredientOptions.amounts}
           handleOption={optionAction}
           handleComponent={handleComponent}
-          placeholder={"amount (e.g. 2)"}
+          placeholder={"amount: 1"}
         />
         <IngredientManager
           length={length}
@@ -134,7 +138,7 @@ function IngredientInputGroup({
           options={ingredientOptions.items}
           handleOption={optionAction}
           handleComponent={handleComponent}
-          placeholder={"item (gin)"}
+          placeholder={"item: gin"}
         />
         {renderHandleIngredientUI()}
       </div>
