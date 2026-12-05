@@ -3,13 +3,16 @@ import { UserContext } from "../../../context/UserContext";
 import { RecipeContext } from "../../../context/RecipeContext";
 import { RecipeFormControlsProps } from "../../../utils/props";
 
+
 /** Dynamically renders controls for selected recipe form based on privileges
+ * type=button catching click event execute parent callback
+ * type=submit 
  * RecipeForm -> RecipeFormControls
  */
 function RecipeFormControls({
-  recipeAction,
+  onRecipeAction,
   isDisabled,
-  onOpenDropdown,
+  onOpenDropdown
 }: RecipeFormControlsProps) {
   const { PRIVILEGES } = useContext(UserContext);
   const { requestAction } = useContext(RecipeContext);
@@ -18,7 +21,7 @@ function RecipeFormControls({
     create: (
       <button
         type="submit"
-        onClick={recipeAction.submit}
+        // onClick={onRecipeAction.submit}
         className="inline-flex w-full justify-center rounded-md bg-button-submit px-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
       >
         Submit
@@ -28,15 +31,15 @@ function RecipeFormControls({
       <>
         <button
           type="submit"
-          onClick={recipeAction.edit}
+          // onClick={onRecipeAction.edit}
           disabled={isDisabled}
           className={`${isDisabled ? "bg-button-disabled hover:opacity-100" : "bg-button-submit"} inline-flex w-full justify-center rounded-md px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default`}
         >
           Update
         </button>
         <button
-          type="submit"
-          onClick={recipeAction.delete}
+          type="button"
+          onClick={onRecipeAction.delete}
           className="inline-flex w-full justify-center rounded-md bg-gray-600 px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
         >
           Delete
@@ -46,7 +49,7 @@ function RecipeFormControls({
     copyRemove: (
       <>
         <button
-          type="submit"
+          type="button"
           onClick={onOpenDropdown}
           // disabled={isDisabled}
           className={`bg-button-submit inline-flex w-full justify-center rounded-md px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default`}
@@ -54,8 +57,8 @@ function RecipeFormControls({
           Copy
         </button>
         <button
-          type="submit"
-          onClick={recipeAction.remove}
+          type="button"
+          onClick={onRecipeAction.remove}
           className="inline-flex w-full justify-center rounded-md bg-gray-600 px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
         >
           Remove
@@ -64,17 +67,16 @@ function RecipeFormControls({
     ),
   };
 
-  /**Depending on privileges dynamic controls are rendered. RecipeAction will set action state in parent 
-   * which dictates which request is sent by RecipeRequests - then return which control is rendered
-   */
   function renderRecipeFormControls() {
-    if (requestAction.create && (PRIVILEGES.full || PRIVILEGES.collaborator))
-      return recipeAction.submit && formControls.create;
-
+    if (
+      requestAction.create &&
+      (PRIVILEGES.full || PRIVILEGES.collaborator)
+    )
+      return formControls.create;
     if (PRIVILEGES.full || PRIVILEGES.collaborator)
       return formControls.editDelete;
-
-
+    if (PRIVILEGES.full || PRIVILEGES.collaborator)
+      return formControls.editDelete;
     if (PRIVILEGES.sharedInbox) return formControls.copyRemove;
   }
 
