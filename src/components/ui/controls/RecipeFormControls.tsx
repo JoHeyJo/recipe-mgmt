@@ -21,7 +21,6 @@ function RecipeFormControls({
     create: (
       <button
         type="submit"
-        // onClick={onRecipeAction.submit}
         className="inline-flex w-full justify-center rounded-md bg-button-submit px-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default"
       >
         Submit
@@ -31,7 +30,6 @@ function RecipeFormControls({
       <>
         <button
           type="submit"
-          // onClick={onRecipeAction.edit}
           disabled={isDisabled}
           className={`${isDisabled ? "bg-button-disabled hover:opacity-100" : "bg-button-submit"} inline-flex w-full justify-center rounded-md px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default`}
         >
@@ -51,7 +49,6 @@ function RecipeFormControls({
         <button
           type="button"
           onClick={onOpenDropdown}
-          // disabled={isDisabled}
           className={`bg-button-submit inline-flex w-full justify-center rounded-md px-3 mx-3 py-2 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-default`}
         >
           Copy

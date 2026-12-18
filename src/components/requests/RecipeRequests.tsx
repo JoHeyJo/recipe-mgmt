@@ -204,8 +204,6 @@ function RecipeRequests({
   }
 
 
-
-
   const recipeAction = {
     submit: submitRecipe,
     remove: removeSharedRecipe,
