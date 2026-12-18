@@ -120,7 +120,7 @@ function RecipeRequests({
     }
   }
 
-  /** Calls API - sends edited recipe input*/
+  /** Calls API - sends new edited recipe data*/
   async function editRecipe() {
     try {
       const editedRecipe = filterRecipe(selectedRecipe, recipeInput);
@@ -200,7 +200,7 @@ function RecipeRequests({
   function submitRecipe(e: React.FormEvent){
     e.preventDefault();
     console.log("id:", selectedRecipe)
-    
+    selectedRecipe.id ? editRecipe() : createRecipe();
   }
 
 
@@ -210,7 +210,6 @@ function RecipeRequests({
     submit: submitRecipe,
     remove: removeSharedRecipe,
     delete: deleteRecipe,
-    edit: editRecipe,
   };
 
   /** syncs all closing actions */

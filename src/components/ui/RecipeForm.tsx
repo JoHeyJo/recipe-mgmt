@@ -80,7 +80,7 @@ function RecipeForm({
   return (
     <form
       id="FormContainer-book"
-      onSubmit={onRecipeAction.submit} // needs: submit: create & edit
+      onSubmit={onRecipeAction.submit}
       className="flex h-full w-full flex-col overflow-y-auto"
     >
       {error && <Alert alert={error} degree={"yellow"} />}{" "}
