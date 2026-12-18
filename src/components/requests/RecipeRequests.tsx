@@ -47,7 +47,7 @@ function RecipeRequests({
   const [error, setError] = useState<string | null>();
   const [isBookSelectOpen, setIsBookSelectOpen] = useState(false);
   const [render, setRender] = useState<any>({ recipeForm: true });
-  const [action, setAction] = useState<string>("submit")
+  // const [action, setAction] = useState<string>("submit")
 
   const dialogPanelRef = useRef(null);
   /** replaces dialog with dropdown */
@@ -197,6 +197,11 @@ function RecipeRequests({
   }
 
   /** Handle recipe submit */
+  function submitRecipe(e: React.FormEvent){
+    e.preventDefault();
+    console.log("id:", selectedRecipe)
+    
+  }
 
 
 

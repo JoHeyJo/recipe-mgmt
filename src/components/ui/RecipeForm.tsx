@@ -21,7 +21,6 @@ import { IngredientOptions, Instructions } from "../../utils/types";
  * RecipeRequests -> RecipeForm -> [IngredientsArea, InstructionsRequests, NotesInput, TitleInput]
  */
 function RecipeForm({
-  // onSubmitActions,
   error,
   recipeInput,
   onUpdateRecipeInput,
@@ -81,7 +80,7 @@ function RecipeForm({
   return (
     <form
       id="FormContainer-book"
-      // onSubmit={onSubmitActions} // needs: submit, edit, 
+      onSubmit={onRecipeAction.submit} // needs: submit: create & edit
       className="flex h-full w-full flex-col overflow-y-auto"
     >
       {error && <Alert alert={error} degree={"yellow"} />}{" "}
