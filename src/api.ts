@@ -131,6 +131,7 @@ class API {
       data,
       "PATCH",
     );
+    console.log("RES in API:",res)
     return res;
   }
 

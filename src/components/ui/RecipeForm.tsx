@@ -80,7 +80,7 @@ function RecipeForm({
   return (
     <form
       id="FormContainer-book"
-      // onSubmit={}
+      onSubmit={onRecipeAction.submit}
       className="flex h-full w-full flex-col overflow-y-auto"
     >
       {error && <Alert alert={error} degree={"yellow"} />}{" "}
@@ -97,7 +97,7 @@ function RecipeForm({
             <DataContext.Provider value={formData}>
               <div
                 id="FormContainer-top-row"
-                className="flex sm:flex-1 flex-col basis-5/6 sm:basis-2/5 min-h-0 gap-3 sm:flex-row" 
+                className="flex sm:flex-1 flex-col basis-5/6 sm:basis-2/5 min-h-0 gap-3 sm:flex-row"
               >
                 {/* Left column */}
                 <div
@@ -136,7 +136,7 @@ function RecipeForm({
       {/* ── Row 3: just the button, sized to its content */}
       <div className="shrink-0">
         <RecipeFormControls
-          recipeAction={onRecipeAction}
+          onRecipeAction={onRecipeAction}
           isDisabled={isDisabled}
           onOpenDropdown={onOpenBookDropdown}
         />

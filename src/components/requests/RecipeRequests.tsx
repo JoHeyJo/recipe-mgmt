@@ -47,6 +47,7 @@ function RecipeRequests({
   const [error, setError] = useState<string | null>();
   const [isBookSelectOpen, setIsBookSelectOpen] = useState(false);
   const [render, setRender] = useState<any>({ recipeForm: true });
+  // const [action, setAction] = useState<string>("submit")
 
   const dialogPanelRef = useRef(null);
   /** replaces dialog with dropdown */
@@ -104,7 +105,10 @@ function RecipeRequests({
   /** Calls API - sends post request with recipe data */
   async function addRecipe() {
     try {
+      console.log("recipeInput:", recipeInput);
+      console.log("recipeTemplate:",recipeTemplate);
       const filteredRecipe = filterTemplate(recipeInput, recipeTemplate);
+      console.log("filteredRecipe:", filteredRecipe);
       const res = await API.postUserRecipe(
         filteredRecipe,
         currentBookId,
@@ -119,7 +123,7 @@ function RecipeRequests({
     }
   }
 
-  /** Calls API - sends edited recipe input*/
+  /** Calls API - sends new edited recipe data*/
   async function editRecipe() {
     try {
       const editedRecipe = filterRecipe(selectedRecipe, recipeInput);
@@ -183,9 +187,8 @@ function RecipeRequests({
     }
   }
 
-  /** handle recipe submit */
-  async function submitRecipe(e) {
-    e.preventDefault();
+  /** handle recipe creation */
+  async function createRecipe() {
     try {
       const res = await addRecipe();
       if (res) closeDialog();
@@ -196,11 +199,17 @@ function RecipeRequests({
     }
   }
 
+  /** Handle recipe submit */
+  function submitRecipe(e: React.FormEvent){
+    e.preventDefault();
+    selectedRecipe.id ? editRecipe() : createRecipe();
+  }
+
+
   const recipeAction = {
     submit: submitRecipe,
     remove: removeSharedRecipe,
     delete: deleteRecipe,
-    edit: editRecipe,
   };
 
   /** syncs all closing actions */

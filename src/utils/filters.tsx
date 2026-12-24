@@ -19,13 +19,19 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
   const notes = compareNotes(template.notes, recipe.notes)
     ? recipe.notes
     : null;
-  if (!ingredients && !instructions && !name && !notes)
-    throw { message: "Add name to create recipe template..." };
+  console.log(ingredients, instructions, name, notes);
   if (!name) throw { message: "Recipe template requires name..." };
+  if (!ingredients && !instructions && !name && !notes)
+    throw {
+      message:
+        "Ingredients require at least an item name to create template...",
+    };
   checkForEmptyItemInput(recipe.ingredients);
 
   return { id: null, name, notes, ingredients, instructions };
 }
+// Filter out ingredient template before checking for item
+// Filter out instructions templates before checking for instructions
 
 /** Empty item name validation -  if another part of the ingredient amount or unit is populated
  * find empty item.name field and throw error */
@@ -35,7 +41,7 @@ function checkForEmptyItemInput(ingredients: Ingredients) {
       part.item.id === null &&
       (part.amount.id !== null || part.unit.id !== null),
   );
-  if (isEmpty) throw { message: "To add ingredient a name is required." };
+  if (isEmpty) throw { message: "To add ingredient an item is required." };
 }
 
 /** Compares titles */
@@ -43,7 +49,7 @@ export function compareNames(original: string, edited: string) {
   return original === edited ? null : edited;
 }
 
-/** Executes quick comparison of ingredients NOTE: edited simply refers to changed
+/** Executes quick comparison of ingredients NOTE: edited refers to changed
  * so editedIngredient can refer to a new ingredient that's being added which is different from the blank template
  * I think... need to polish up documentation in the future...
  */
@@ -57,7 +63,7 @@ export function compareIngredients(
       (editedIngredient?.amount?.id !== null ||
         editedIngredient?.unit?.id !== null ||
         editedIngredient?.item?.id !== null) &&
-      //checks for differences between original and mutable ingredient
+      //checks for differences between original and mutated ingredient
       (editedIngredient?.amount?.id !== originals[index]?.amount?.id ||
         editedIngredient?.unit?.id !== originals[index]?.unit?.id ||
         editedIngredient?.item?.id !== originals[index]?.item?.id)
@@ -87,10 +93,7 @@ export function compareNotes(original: string, edited: string) {
 }
 
 /** Filters out recipe data that hasn't changed */
-export function filterRecipe(
-  originalRecipe: Recipe,
-  recipe: Recipe,
-) {
+export function filterRecipe(originalRecipe: Recipe, recipe: Recipe) {
   const filteredData = {
     created_by_id: null,
     name: compareNames(originalRecipe.name, recipe.name),
@@ -144,8 +147,8 @@ function handleAdditionalInput(
   index: number,
 ) {
   if (!originals[index]) return edited[property];
-  if(!edited && property === "item") return originals[index][property];
-  if(edited && property === "item") return edited[property];
+  if (!edited && property === "item") return originals[index][property];
+  if (edited && property === "item") return edited[property];
   if (edited)
     return edited[property] === originals[index][property]
       ? null
@@ -159,7 +162,6 @@ function filterIngredients(
 ) {
   const alteredIngredients = edited.reduce(
     (alteredIngredients, editedIngredient, index) => {
-
       const amount = handleAdditionalInput(
         editedIngredient,
         originalIngredients,
