@@ -105,7 +105,10 @@ function RecipeRequests({
   /** Calls API - sends post request with recipe data */
   async function addRecipe() {
     try {
+      console.log("recipeInput:", recipeInput);
+      console.log("recipeTemplate:",recipeTemplate);
       const filteredRecipe = filterTemplate(recipeInput, recipeTemplate);
+      console.log("filteredRecipe:", filteredRecipe);
       const res = await API.postUserRecipe(
         filteredRecipe,
         currentBookId,
@@ -199,7 +202,6 @@ function RecipeRequests({
   /** Handle recipe submit */
   function submitRecipe(e: React.FormEvent){
     e.preventDefault();
-    console.log("id:", selectedRecipe)
     selectedRecipe.id ? editRecipe() : createRecipe();
   }
 
