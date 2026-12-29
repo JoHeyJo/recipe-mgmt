@@ -20,13 +20,10 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
     ? recipe.notes
     : null;
   console.log(ingredients, instructions, name, notes);
-  if (!name) throw { message: "Recipe template requires name..." };
-  if (!ingredients && !instructions && !name && !notes)
-    throw {
-      message:
-        "Ingredients require at least an item name to create template...",
-    };
-  checkForEmptyItemInput(recipe.ingredients);
+  
+  checksForEmptyForm(ingredients, instructions, name, notes);
+  checksForRecipeName(name);
+  checksForEmptyItemInput(recipe.ingredients);
 
   return { id: null, name, notes, ingredients, instructions };
 }
@@ -35,7 +32,7 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
 
 /** Empty item name validation -  if another part of the ingredient amount or unit is populated
  * find empty item.name field and throw error */
-function checkForEmptyItemInput(ingredients: Ingredients) {
+function checksForEmptyItemInput(ingredients: Ingredients) {
   const isEmpty = ingredients.some(
     (part) =>
       part.item.id === null &&
@@ -212,4 +209,18 @@ function filterIngredients(
   });
 
   return shouldInclude.length === 0 ? null : alteredIngredients;
+}
+
+/** Checks if entire recipe form is empty */
+function checksForEmptyForm(ingredients, instructions, name, notes) {
+  if (!ingredients && !instructions && !name && !notes)
+    throw { message: "Add name to create recipe template..." };
+}
+
+/** Checks if recipe form needs name for submission*/
+function checksForRecipeName(name) {
+  if (!name)
+    throw {
+      message: "To create recipe template name is recipe name is required.",
+    };
 }
