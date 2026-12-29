@@ -29,6 +29,7 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
 }
 // Filter out ingredient template before checking for item
 // Filter out instructions templates before checking for instructions
+// compareIngredients should not return object, just "alteted"
 
 /** Empty item name validation -  if another part of the ingredient amount or unit is populated
  * find empty item.name field and throw error */
@@ -51,9 +52,11 @@ export function compareNames(original: string, edited: string) {
  * different from the blank template
  */
 export function compareIngredients(
-  originals: Ingredients,
+  template: Ingredients,
   edited: Ingredients,
 ) {
+  console.log("template:",template)
+  console.log("edited:",edited)
   const isAltered = edited.find((editedIngredient, index) => {
     return (
       // checks for empty ingredient input
@@ -61,9 +64,9 @@ export function compareIngredients(
         editedIngredient?.unit?.id !== null ||
         editedIngredient?.item?.id !== null) &&
       //checks for differences between original and mutated ingredient
-      (editedIngredient?.amount?.id !== originals[index]?.amount?.id ||
-        editedIngredient?.unit?.id !== originals[index]?.unit?.id ||
-        editedIngredient?.item?.id !== originals[index]?.item?.id)
+      (editedIngredient?.amount?.id !== template[index]?.amount?.id ||
+        editedIngredient?.unit?.id !== template[index]?.unit?.id ||
+        editedIngredient?.item?.id !== template[index]?.item?.id)
     );
   });
   console.log("return compareIngredients", isAltered)
