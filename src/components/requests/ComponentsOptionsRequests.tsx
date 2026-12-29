@@ -96,7 +96,6 @@ function ComponentsOptionsRequests({
 
   /** On conditional evaluation, render ingredient input group for Create or Edit requests */
   function renderIngredientInputGroup() {
-    console.log("action:",requestAction)
       return ingredients.map((ingredient, i) => (
         <div
           ref={ingredientSectionRef}

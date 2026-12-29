@@ -4,7 +4,7 @@ import { Ingredients, Instructions, Recipe, Ingredient } from "./types";
 /** Filters out empty ingredient objects */
 function filterOutIngredientTemplate(ingredients: Ingredients) {
   const filteredIngredients = ingredients.reduce((filtered, ingredient) => {
-    if (ingredient.amount.id || ingredient.item.id || ingredient.unit.id) {
+    if (ingredient.amount?.id || ingredient.item?.id || ingredient.unit?.id) {
       filtered.push(ingredient);
     }
     return filtered;
@@ -25,7 +25,6 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
   const notes = compareNotes(template.notes, recipe.notes)
     ? recipe.notes
     : null;
-  // console.log("ingredients:",ingredients);
 
   checksForEmptyForm(ingredients, instructions, name, notes);
   checksForRecipeName(name);
@@ -58,11 +57,6 @@ export function compareIngredients(
   original: Ingredients,
   mutated: Ingredients,
 ) {
-  // console.log("original:",original)
-  // console.log("mutated:",mutated)
-  // if mutated ingredient id is null then
-  const filtered = filterOutIngredientTemplate(mutated);
-  console.log("filtered:", filtered);
   const isAltered = mutated.find((ingredient, index) => {
     return (
       // checks for empty ingredient input
@@ -75,7 +69,6 @@ export function compareIngredients(
         ingredient?.item?.id !== original[index]?.item?.id)
     );
   });
-  // console.log("return compareIngredients", isAltered)
   return isAltered ? "altered" : null;
 }
 
