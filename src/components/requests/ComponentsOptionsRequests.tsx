@@ -23,7 +23,6 @@ function ComponentsOptionsRequests({
   const ingredientSectionRef = useRef<HTMLDivElement>();
 
   const { userId, currentBookId } = useContext(UserContext);
-  const { requestAction } = useContext(RecipeContext);
 
   /** Request to create new ingredient option */
   async function addOption(
@@ -96,7 +95,6 @@ function ComponentsOptionsRequests({
 
   /** On conditional evaluation, render ingredient input group for Create or Edit requests */
   function renderIngredientInputGroup() {
-    console.log("action:",requestAction)
       return ingredients.map((ingredient, i) => (
         <div
           ref={ingredientSectionRef}

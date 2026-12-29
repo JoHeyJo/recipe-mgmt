@@ -234,7 +234,7 @@ export type recipeAction = {
 };
 
 export type RecipeFormControlsProps = {
-  recipeAction: recipeAction;
+  onRecipeAction: recipeAction;
   isDisabled: boolean;
   onOpenDropdown: () => void;
 };

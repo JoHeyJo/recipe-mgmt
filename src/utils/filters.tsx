@@ -1,14 +1,20 @@
 import { RecipeContextType } from "../context/RecipeContext";
 import { Ingredients, Instructions, Recipe, Ingredient } from "./types";
 
+/** Filters out empty ingredient objects */
+function filterOutIngredientTemplate(ingredients: Ingredients) {
+  const filteredIngredients = ingredients.reduce((filtered, ingredient) => {
+    if (ingredient.amount?.id || ingredient.item?.id || ingredient.unit?.id) {
+      filtered.push(ingredient);
+    }
+    return filtered;
+  }, []);
+  return filteredIngredients.length === 0 ? undefined : filteredIngredients;
+}
+
 /** Filters out template data */
 export function filterTemplate(recipe: Recipe, template: Recipe) {
-  const ingredients = compareIngredients(
-    template.ingredients,
-    recipe.ingredients,
-  )
-    ? recipe.ingredients
-    : null;
+  const ingredients = filterOutIngredientTemplate(recipe.ingredients);
   const instructions = compareInstructions(
     template.instructions,
     recipe.instructions,
@@ -19,23 +25,23 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
   const notes = compareNotes(template.notes, recipe.notes)
     ? recipe.notes
     : null;
-  if (!ingredients && !instructions && !name && !notes)
-    throw { message: "Add name to create recipe template..." };
-  if (!name) throw { message: "Recipe template requires name..." };
-  checkForEmptyItemInput(recipe.ingredients);
+
+  checksForEmptyForm(ingredients, instructions, name, notes);
+  checksForRecipeName(name);
+  if (ingredients) checksForEmptyItemInput(ingredients);
 
   return { id: null, name, notes, ingredients, instructions };
 }
 
-/** Empty item name validation -  if another part of the ingredient amount or unit is populated
+/** Empty item name validation - if another part of the ingredient amount or unit is populated
  * find empty item.name field and throw error */
-function checkForEmptyItemInput(ingredients: Ingredients) {
+function checksForEmptyItemInput(ingredients: Ingredients) {
   const isEmpty = ingredients.some(
     (part) =>
       part.item.id === null &&
       (part.amount.id !== null || part.unit.id !== null),
   );
-  if (isEmpty) throw { message: "To add ingredient a name is required." };
+  if (isEmpty) throw { message: "To add ingredient an item name is required." };
 }
 
 /** Compares titles */
@@ -43,24 +49,24 @@ export function compareNames(original: string, edited: string) {
   return original === edited ? null : edited;
 }
 
-/** Executes quick comparison of ingredients NOTE: edited simply refers to changed
- * so editedIngredient can refer to a new ingredient that's being added which is different from the blank template
- * I think... need to polish up documentation in the future...
+/** Executes deep comparison NOTE: mutated = edited ingredients object
+ * remove template ingredients
+ * compare ingredients
  */
 export function compareIngredients(
-  originals: Ingredients,
-  edited: Ingredients,
+  original: Ingredients,
+  mutated: Ingredients,
 ) {
-  const isAltered = edited.find((editedIngredient, index) => {
+  const isAltered = mutated.find((ingredient, index) => {
     return (
       // checks for empty ingredient input
-      (editedIngredient?.amount?.id !== null ||
-        editedIngredient?.unit?.id !== null ||
-        editedIngredient?.item?.id !== null) &&
-      //checks for differences between original and mutable ingredient
-      (editedIngredient?.amount?.id !== originals[index]?.amount?.id ||
-        editedIngredient?.unit?.id !== originals[index]?.unit?.id ||
-        editedIngredient?.item?.id !== originals[index]?.item?.id)
+      (ingredient?.amount?.id !== null ||
+        ingredient?.unit?.id !== null ||
+        ingredient?.item?.id !== null) &&
+      //checks for differences between original and mutated ingredient
+      (ingredient?.amount?.id !== original[index]?.amount?.id ||
+        ingredient?.unit?.id !== original[index]?.unit?.id ||
+        ingredient?.item?.id !== original[index]?.item?.id)
     );
   });
   return isAltered ? "altered" : null;
@@ -87,10 +93,7 @@ export function compareNotes(original: string, edited: string) {
 }
 
 /** Filters out recipe data that hasn't changed */
-export function filterRecipe(
-  originalRecipe: Recipe,
-  recipe: Recipe,
-) {
+export function filterRecipe(originalRecipe: Recipe, recipe: Recipe) {
   const filteredData = {
     created_by_id: null,
     name: compareNames(originalRecipe.name, recipe.name),
@@ -144,8 +147,8 @@ function handleAdditionalInput(
   index: number,
 ) {
   if (!originals[index]) return edited[property];
-  if(!edited && property === "item") return originals[index][property];
-  if(edited && property === "item") return edited[property];
+  if (!edited && property === "item") return originals[index][property];
+  if (edited && property === "item") return edited[property];
   if (edited)
     return edited[property] === originals[index][property]
       ? null
@@ -159,7 +162,6 @@ function filterIngredients(
 ) {
   const alteredIngredients = edited.reduce(
     (alteredIngredients, editedIngredient, index) => {
-
       const amount = handleAdditionalInput(
         editedIngredient,
         originalIngredients,
@@ -210,4 +212,18 @@ function filterIngredients(
   });
 
   return shouldInclude.length === 0 ? null : alteredIngredients;
+}
+
+/** Checks if entire recipe form is empty */
+function checksForEmptyForm(ingredients, instructions, name, notes) {
+  if (!ingredients && !instructions && !name && !notes)
+    throw { message: "Add name to create recipe template..." };
+}
+
+/** Checks if recipe form needs name for submission*/
+function checksForRecipeName(name) {
+  if (!name)
+    throw {
+      message: "To create recipe template name is recipe name is required.",
+    };
 }
