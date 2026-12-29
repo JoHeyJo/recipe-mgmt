@@ -1,29 +1,20 @@
 import { RecipeContextType } from "../context/RecipeContext";
 import { Ingredients, Instructions, Recipe, Ingredient } from "./types";
 
+/** Filters out empty ingredient objects */
 function filterOutIngredientTemplate(ingredients: Ingredients) {
-  const i =  ingredients.reduce((filtered, ingredient) => {
-    console.log(
-      ingredient.amount.id || ingredient.item.id || ingredient.unit.id,
-    );
-    if(ingredient.amount.id || ingredient.item.id || ingredient.unit.id){
+  const filteredIngredients = ingredients.reduce((filtered, ingredient) => {
+    if (ingredient.amount.id || ingredient.item.id || ingredient.unit.id) {
       filtered.push(ingredient);
     }
     return filtered;
-  },[])
-
-  console.log("filtered ingredients:",i)
-
+  }, []);
+  return filteredIngredients.length === 0 ? undefined : filteredIngredients;
 }
 
 /** Filters out template data */
 export function filterTemplate(recipe: Recipe, template: Recipe) {
-  const ingredients = compareIngredients(
-    template.ingredients,
-    recipe.ingredients,
-  )
-    ? recipe.ingredients
-    : null;
+  const ingredients = filterOutIngredientTemplate(recipe.ingredients);
   const instructions = compareInstructions(
     template.instructions,
     recipe.instructions,
@@ -38,15 +29,12 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
 
   checksForEmptyForm(ingredients, instructions, name, notes);
   checksForRecipeName(name);
-  checksForEmptyItemInput(recipe.ingredients);
+  if (ingredients) checksForEmptyItemInput(ingredients);
 
   return { id: null, name, notes, ingredients, instructions };
 }
-// Filter out ingredient template before checking for item
-// Filter out instructions templates before checking for instructions
-// compareIngredients should not return object, just "alteted"
 
-/** Empty item name validation -  if another part of the ingredient amount or unit is populated
+/** Empty item name validation - if another part of the ingredient amount or unit is populated
  * find empty item.name field and throw error */
 function checksForEmptyItemInput(ingredients: Ingredients) {
   const isEmpty = ingredients.some(
@@ -73,7 +61,8 @@ export function compareIngredients(
   // console.log("original:",original)
   // console.log("mutated:",mutated)
   // if mutated ingredient id is null then
-  filterOutIngredientTemplate(mutated)
+  const filtered = filterOutIngredientTemplate(mutated);
+  console.log("filtered:", filtered);
   const isAltered = mutated.find((ingredient, index) => {
     return (
       // checks for empty ingredient input
