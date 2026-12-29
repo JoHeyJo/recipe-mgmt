@@ -23,7 +23,6 @@ function ComponentsOptionsRequests({
   const ingredientSectionRef = useRef<HTMLDivElement>();
 
   const { userId, currentBookId } = useContext(UserContext);
-  const { requestAction } = useContext(RecipeContext);
 
   /** Request to create new ingredient option */
   async function addOption(
