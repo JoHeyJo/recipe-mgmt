@@ -19,8 +19,8 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
   const notes = compareNotes(template.notes, recipe.notes)
     ? recipe.notes
     : null;
-  console.log(ingredients, instructions, name, notes);
-  
+  console.log("ingredients:",ingredients);
+
   checksForEmptyForm(ingredients, instructions, name, notes);
   checksForRecipeName(name);
   checksForEmptyItemInput(recipe.ingredients);
@@ -38,7 +38,7 @@ function checksForEmptyItemInput(ingredients: Ingredients) {
       part.item.id === null &&
       (part.amount.id !== null || part.unit.id !== null),
   );
-  if (isEmpty) throw { message: "To add ingredient an item is required." };
+  if (isEmpty) throw { message: "To add ingredient an item name is required." };
 }
 
 /** Compares titles */
@@ -46,9 +46,9 @@ export function compareNames(original: string, edited: string) {
   return original === edited ? null : edited;
 }
 
-/** Executes quick comparison of ingredients NOTE: edited refers to changed
- * so editedIngredient can refer to a new ingredient that's being added which is different from the blank template
- * I think... need to polish up documentation in the future...
+/** Executes deep comparison of ingredients NOTE: edited refers to changed
+ * so editedIngredient can refer to a new ingredient that's being added which is
+ * different from the blank template
  */
 export function compareIngredients(
   originals: Ingredients,
@@ -66,6 +66,7 @@ export function compareIngredients(
         editedIngredient?.item?.id !== originals[index]?.item?.id)
     );
   });
+  console.log("return compareIngredients", isAltered)
   return isAltered ? "altered" : null;
 }
 
