@@ -47,26 +47,26 @@ export function compareNames(original: string, edited: string) {
   return original === edited ? null : edited;
 }
 
-/** Executes deep comparison of ingredients NOTE: edited refers to changed
+/** Executes deep comparison of ingredients NOTE: mutated = edited ingredients object
  * so editedIngredient can refer to a new ingredient that's being added which is
  * different from the blank template
  */
 export function compareIngredients(
-  template: Ingredients,
-  edited: Ingredients,
+  original: Ingredients,
+  mutated: Ingredients,
 ) {
-  console.log("template:",template)
-  console.log("edited:",edited)
-  const isAltered = edited.find((editedIngredient, index) => {
+  console.log("original:",original)
+  console.log("mutated:",mutated)
+  const isAltered = mutated.find((ingredient, index) => {
     return (
       // checks for empty ingredient input
-      (editedIngredient?.amount?.id !== null ||
-        editedIngredient?.unit?.id !== null ||
-        editedIngredient?.item?.id !== null) &&
+      (ingredient?.amount?.id !== null ||
+        ingredient?.unit?.id !== null ||
+        ingredient?.item?.id !== null) &&
       //checks for differences between original and mutated ingredient
-      (editedIngredient?.amount?.id !== template[index]?.amount?.id ||
-        editedIngredient?.unit?.id !== template[index]?.unit?.id ||
-        editedIngredient?.item?.id !== template[index]?.item?.id)
+      (ingredient?.amount?.id !== original[index]?.amount?.id ||
+        ingredient?.unit?.id !== original[index]?.unit?.id ||
+        ingredient?.item?.id !== original[index]?.item?.id)
     );
   });
   console.log("return compareIngredients", isAltered)
