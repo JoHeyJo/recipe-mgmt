@@ -1,6 +1,21 @@
 import { RecipeContextType } from "../context/RecipeContext";
 import { Ingredients, Instructions, Recipe, Ingredient } from "./types";
 
+function filterOutIngredientTemplate(ingredients: Ingredients) {
+  const i =  ingredients.reduce((filtered, ingredient) => {
+    console.log(
+      ingredient.amount.id || ingredient.item.id || ingredient.unit.id,
+    );
+    if(ingredient.amount.id || ingredient.item.id || ingredient.unit.id){
+      filtered.push(ingredient);
+    }
+    return filtered;
+  },[])
+
+  console.log("filtered ingredients:",i)
+
+}
+
 /** Filters out template data */
 export function filterTemplate(recipe: Recipe, template: Recipe) {
   const ingredients = compareIngredients(
@@ -19,7 +34,7 @@ export function filterTemplate(recipe: Recipe, template: Recipe) {
   const notes = compareNotes(template.notes, recipe.notes)
     ? recipe.notes
     : null;
-  console.log("ingredients:",ingredients);
+  // console.log("ingredients:",ingredients);
 
   checksForEmptyForm(ingredients, instructions, name, notes);
   checksForRecipeName(name);
@@ -47,16 +62,18 @@ export function compareNames(original: string, edited: string) {
   return original === edited ? null : edited;
 }
 
-/** Executes deep comparison of ingredients NOTE: mutated = edited ingredients object
- * so editedIngredient can refer to a new ingredient that's being added which is
- * different from the blank template
+/** Executes deep comparison NOTE: mutated = edited ingredients object
+ * remove template ingredients
+ * compare ingredients
  */
 export function compareIngredients(
   original: Ingredients,
   mutated: Ingredients,
 ) {
-  console.log("original:",original)
-  console.log("mutated:",mutated)
+  // console.log("original:",original)
+  // console.log("mutated:",mutated)
+  // if mutated ingredient id is null then
+  filterOutIngredientTemplate(mutated)
   const isAltered = mutated.find((ingredient, index) => {
     return (
       // checks for empty ingredient input
@@ -69,7 +86,7 @@ export function compareIngredients(
         ingredient?.item?.id !== original[index]?.item?.id)
     );
   });
-  console.log("return compareIngredients", isAltered)
+  // console.log("return compareIngredients", isAltered)
   return isAltered ? "altered" : null;
 }
 
